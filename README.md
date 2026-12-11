@@ -2,12 +2,12 @@
 
 ## Description
 
-**version 2.0**
+**version 3.0**
 
-This program takes in 2-4 colors and their RGB values and 1 background RGB value. Then converts it to CIELAB and tells you the difference of the pairs of colors
-then it relay you the results and give you the option to print it out in a file in the form of a txt. This isn't the perfect one yet, there's still limitations
-because of CIE 76, the main equation I use, and limit to only 1 background color. This and many other things will be fixed/added in V3.0 in the future.
-I decided to remove the naming and focus more on logic, accuracy, and usuability.
+This program takes in 2-5 colors via their RGB values and 1 background RGB value. Then converts it to CIELAB and tells you the difference of the pairs of colors
+then it relay you the results and give you the option to print it out in a file in the form of a txt. This new V3.0 also now has changed to the more accurate
+CIEDE2000 equation, now simulates full dichromacy (max severity of that color blindness) using a matrix of researched numbers. Now uses classes instead of
+overlapped vectors and much more. Curious? See for yourself, check out my code.
 
 ## Developer
 
@@ -26,133 +26,73 @@ Here is an example of the program running:
 
 For 2-color mode
 ```
-Welcome to the color difference tester V2!
-How many colors would you like to compare? (2-4):
+Welcome to the color difference tester V3!
+How many colors would you like to compare? (2-5):
 2
-Background red (0-255):
+Background red (0-255): 
 255
-Background green (0-255):
+Background green (0-255): 
 255
-Background blue (0-255):
-255
-Background: 255 255 255
-Is that correct? (y/n):
-y
+Background blue (0-255): 
+0
+Background: 255 255 0
+Is that correct? (y/n): 
+Y
 Enter one value at a time.
-Color 1 red (0-255):
-0
-Color 1 green (0-255):
-0
-Color 1 blue (0-255):
-0
-Color 1 opacity (0-100):
+Color 1 red (0-255): 
 100
-Color 1: 0 0 0 at 100% opacity
-Is that correct? (y/n):
-y
-Color 2 red (0-255):
-255
-Color 2 green (0-255):
-255
-Color 2 blue (0-255):
-255
-Color 2 opacity (0-100):
+Color 1 green (0-255): 
+150
+Color 1 blue (0-255): 
+175
+Color 1 opacity (0-100): 
+80
+Color 1: 100 150 175 at 80% opacity
+Is that correct? (y/n): 
+Y
+Color 2 red (0-255): 
+200 
+Color 2 green (0-255): 
+205
+Color 2 blue (0-255): 
 100
-Color 2: 255 255 255 at 100% opacity
-Is that correct? (y/n):
-y
+Color 2 opacity (0-100): 
+57
+Color 2: 200 205 100 at 57% opacity
+Is that correct? (y/n): 
+Y
+
 Results:
 (the number is the color difference, called Delta E: higher means easier to tell apart)
-Color 1 vs Color 2: 100 - EXCELLENT: These colors are VERY different and clearly distinguishable.
-Would you like to save these results to a file? (y/n):
-y
+
+Color 1 vs Color 2:
+  Typical vision: 28.2544 - EXCELLENT: These colors are VERY different and clearly distinguishable.
+  Protanopia: 25.753 - EXCELLENT
+  Deuteranopia: 27.0608 - EXCELLENT
+  Tritanopia: 30.6266 - EXCELLENT
+  Achromatopsia: 14.9977 - EXCELLENT
+  Color blind check: PASS - easy to tell apart for every type above.
+
+Would you like to save these results to a file? (y/n): 
+Y
 Results saved to color_report.txt
-
-The saved color_report.txt for that run:
-
-==============================
-Color Difference Report
-Background: 255 255 255
-
-Colors entered: 
-Color 1: 0 0 0 at 100% opacity
-Color 2: 255 255 255 at 100% opacity
-
-Comparisons:
-Color 1 vs Color 2: 100 - EXCELLENT: These colors are VERY different and clearly distinguishable.
-
-Note: results assume typical color vision. (Color blind options coming in V3!)
 ```
-3-color mode with transparency (the same red at 100%, 50%, and 0% opacity over a white background)
+Example of Input Protection
 ```
-Welcome to the color difference tester V2!
-How many colors would you like to compare? (2-4):
-3
-Background red (0-255):
-255
-Background green (0-255):
-255
-Background blue (0-255):
-255
-Background: 255 255 255
-Is that correct? (y/n):
-y
-Enter one value at a time.
-Color 1 red (0-255):
-255
-Color 1 green (0-255):
-0
-Color 1 blue (0-255):
-0
-Color 1 opacity (0-100):
-100
-Color 1: 255 0 0 at 100% opacity
-Is that correct? (y/n):
-y
-Color 2 red (0-255):
-255
-Color 2 green (0-255):
-0
-Color 2 blue (0-255):
-0
-Color 2 opacity (0-100):
-50
-Color 2: 255 0 0 at 50% opacity
-Is that correct? (y/n):
-y
-Color 3 red (0-255):
-255
-Color 3 green (0-255):
-0
-Color 3 blue (0-255):
-0
-Color 3 opacity (0-100):
-0
-Color 3: 255 0 0 at 0% opacity
-Is that correct? (y/n):
-y
-Results:
-(the number is the color difference, called Delta E: higher means easier to tell apart)
-Color 1 vs Color 2: 56.5496 - EXCELLENT: These colors are VERY different and clearly distinguishable.
-Color 1 vs Color 3: 114.559 - EXCELLENT: These colors are VERY different and clearly distinguishable.
-Color 2 vs Color 3: 62.2935 - EXCELLENT: These colors are VERY different and clearly distinguishable.
-Would you like to save these results to a file? (y/n):
-n
-```
-Example of bad input protection
-```
-Welcome to the color difference tester V2!
-How many colors would you like to compare? (2-4):
-abc
+Welcome to the color difference tester V3!
+How many colors would you like to compare? (2-5):
+1
+Please enter a number from 2 to 5.
+How many colors would you like to compare? (2-5):
+a
 That wasn't a number. Please try again.
-How many colors would you like to compare? (2-4):
-9
-Please enter a number from 2 to 4.
-How many colors would you like to compare? (2-4):
+How many colors would you like to compare? (2-5):
+-
+That wasn't a number. Please try again.
+How many colors would you like to compare? (2-5):
+)
+That wasn't a number. Please try again.
+How many colors would you like to compare? (2-5):
 2
-Background red (0-255):
-256
-Please enter a number from 0 to 255.
-Background red (0-255):
-255
+Background red (0-255): 
 ```
